@@ -7,7 +7,6 @@ HOST = "192.168.0.9"
 PORTA = 5000
 
 
-# Recebe exatamente a quantidade de bytes solicitada
 def receber_exatamente(conexao, quantidade):
     dados = bytearray()
 
@@ -22,7 +21,6 @@ def receber_exatamente(conexao, quantidade):
     return bytes(dados)
 
 
-# Envia uma mensagem JSON utilizando framing
 def enviar_json(conexao, objeto):
     conteudo = json.dumps(
         objeto, ensure_ascii=False
@@ -33,7 +31,6 @@ def enviar_json(conexao, objeto):
     conexao.sendall(cabecalho + conteudo)
 
 
-# Recebe uma mensagem JSON utilizando framing
 def receber_json(conexao):
     cabecalho = receber_exatamente(conexao, 4)
 
@@ -44,7 +41,6 @@ def receber_json(conexao):
     return json.loads(conteudo.decode("utf-8"))
 
 
-# Exibe o menu de opcoes
 def exibir_menu():
     print("\n========== MONITORAMENTO DO SISTEMA ==========")
     print("1. CPUs")
@@ -58,7 +54,6 @@ def exibir_menu():
     print("===============================================")
 
 
-# Exibe os dados recebidos do servidor
 def exibir_dados(dados, nivel=0):
     recuo = "  " * nivel
 
@@ -84,7 +79,6 @@ def exibir_dados(dados, nivel=0):
         print(f"{recuo}{dados}")
 
 
-# Executa o cliente
 def executar_cliente():
     print(f"Conectando a {HOST}:{PORTA}...")
 
@@ -109,10 +103,8 @@ def executar_cliente():
                     print("Opcao invalida. Digite de 1 a 8.")
                     continue
 
-                # Envia a opcao para o servidor
                 enviar_json(cliente, {"opcao": opcao})
 
-                # Recebe a resposta do servidor
                 resposta = receber_json(cliente)
 
                 if opcao == "8":

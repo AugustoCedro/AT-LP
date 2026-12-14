@@ -1,4 +1,3 @@
-
 import json
 import platform
 import socket
@@ -230,7 +229,6 @@ def obter_redes():
     }
 
 
-# 7. Opcional: informacoes gerais do sistema
 def obter_sistema():
     return {
         "sistema_operacional": platform.system(),
@@ -249,7 +247,6 @@ def obter_sistema():
     }
 
 
-# Associa cada opcao a sua respectiva funcao
 ACOES = {
     "1": obter_cpus,
     "2": obter_memoria,
