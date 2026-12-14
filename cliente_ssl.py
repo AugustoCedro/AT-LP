@@ -1,12 +1,8 @@
-# cliente_ssl.py
-# O código exibe a cifra utilizada pelo servidor para estabelecer a conexão segura com o cliente, 
-# garantindo a confidencialidade, integridade e autenticidade dos dados utilizando OpenSSL
-
 import ssl, socket
 from pathlib import Path
 
-#HOST, PORTA = "example.com", 443
-HOST, PORTA = "192.168.0.9", 4443 # Utilizado para o teste com o servidor TLS
+
+HOST, PORTA = "192.168.0.9", 4443 
 CAMINHO_CERT = Path(__file__).parent / "cert.pem"
 
 def exibir_cifra(secure_sock):
@@ -18,11 +14,10 @@ def exibir_cifra(secure_sock):
 
 def exibir_certificado(secure_sock):
     cert = secure_sock.getpeercert()
-    # Converte as tuplas aninhadas de subject e issuer em dicionários simples
+
     titular = dict(item[0] for item in cert.get("subject", ()))
     emissor = dict(item[0] for item in cert.get("issuer", ()))
-    #dominios_alt = [valor for tipo, valor in cert.get("subjectAltName", ()) if tipo == "DNS"]
-    # Utilizado para o teste com o servidor TLS
+    
     dominios_alt = [f"{tipo}: {valor}" for tipo, valor in cert.get("subjectAltName", ())]
     print("\n--- Detalhes do Certificado ---")
     print(f"Titular (Common Name): {titular.get('commonName')}")
@@ -39,8 +34,7 @@ def enviar_requisicao(secure_sock):
     secure_sock.sendall(requisicao.encode("utf-8"))
 
 def receber_resposta(secure_sock):
-    # bytearray funciona como uma "lista mutável de bytes", permitindo usar o método .extend(dados) 
-    # para ir acumulando os pedaços que chegam da rede de forma muito mais eficiente e limpa
+    
     resposta = bytearray()
     while True:
         dados = secure_sock.recv(4096)
@@ -56,9 +50,7 @@ def exibir_resposta(resposta):
 if __name__ == "__main__":
     try:
         print(f"Tentando estabelecer conexão segura com {HOST}:{PORTA} ...")
-        # Cria o contexto SSL padrão com validação de certificados
-        #contexto = ssl.create_default_context()
-        # Aponta para o certificado autoassinado do servidor como fonte confiável
+      
         contexto = ssl.create_default_context(cafile=str(CAMINHO_CERT))
         with socket.create_connection((HOST, PORTA), timeout=10) as sock:
             with contexto.wrap_socket(sock, server_hostname=HOST) as secure_sock:

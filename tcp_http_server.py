@@ -12,7 +12,6 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
     print(f"Servidor HTTP rodando em http://{SERVER_IP}:{SERVER_PORT}/")
     while True:
         print("Aguardando por conexões...")
-        # O 'with' garante que o client.close() será chamado automaticamente ao sair do bloco
         with sock.accept()[0] as client:
             client_add = client.getpeername()
             print(f"Solicitação HTTP recebida de {client_add}")

@@ -7,7 +7,6 @@ import time
 import errno
 
 
-
 PORTAS = [20, 21, 22, 23, 25, 56, 80, 110, 443]
 
 NOMES_PORTAS = {
@@ -23,7 +22,6 @@ NOMES_PORTAS = {
 }
 
 TIMEOUT = 0.25
-
 
 def verificar_porta(ip, porta):
 

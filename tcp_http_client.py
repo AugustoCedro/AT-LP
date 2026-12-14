@@ -1,7 +1,7 @@
 # Cliente HTTP
 import socket
 
-SERVER_IP = "127.0.0.1"
+SERVER_IP = "192.168.0.9"
 SERVER_PORT = 5000
 
 print(f"Conectando {SERVER_IP} na porta {SERVER_PORT} ...")
