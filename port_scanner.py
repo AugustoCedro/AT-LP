@@ -7,10 +7,6 @@ import time
 import errno
 
 
-# ==========================================================
-# CONFIGURAÇÕES GERAIS
-# Base: Aula 51 - Sockets
-# ==========================================================
 
 PORTAS = [20, 21, 22, 23, 25, 56, 80, 110, 443]
 
@@ -29,25 +25,17 @@ NOMES_PORTAS = {
 TIMEOUT = 0.25
 
 
-# ==========================================================
-# FUNÇÃO PRINCIPAL DE VERIFICAÇÃO
-# Base: Aula 51 - Sockets
-# ==========================================================
-
 def verificar_porta(ip, porta):
 
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
 
-        # Evita que uma tentativa demore indefinidamente
         sock.settimeout(TIMEOUT)
 
-        # Tenta estabelecer uma conexão TCP
         resultado = sock.connect_ex((ip, porta))
 
         if resultado == 0:
             return "aberta"
 
-        # Uma conexão recusada também indica que o host respondeu
         if resultado == errno.ECONNREFUSED:
             return "fechada"
 
@@ -75,10 +63,6 @@ def scan_host(ip):
     return None
 
 
-# ==========================================================
-# FUNÇÃO PARA EXIBIR OS RESULTADOS
-# ==========================================================
-
 def exibir_resultados(resultados, tempo):
 
     encontrados = [r for r in resultados if r is not None]
@@ -101,9 +85,7 @@ def exibir_resultados(resultados, tempo):
     print(f"Hosts ativos encontrados: {len(encontrados)}")
 
 
-# ==========================================================
-# VERSÃO 1 - MONOTHREAD
-# ==========================================================
+
 
 def scanner_monothread(ips):
 
@@ -111,7 +93,6 @@ def scanner_monothread(ips):
 
     resultados = []
 
-    # Verifica cada host sequencialmente
     for ip in ips:
 
         resultado = scan_host(ip)
@@ -124,10 +105,6 @@ def scanner_monothread(ips):
     return resultados, fim - inicio
 
 
-# ==========================================================
-# VERSÃO 2 - MULTITHREAD
-# Base: exemplo tcp_multithread_server.py
-# ==========================================================
 
 def tarefa_thread(lista_ips, resultados, lock):
 
@@ -137,7 +114,6 @@ def tarefa_thread(lista_ips, resultados, lock):
 
         if resultado is not None:
 
-            # Evita que duas threads alterem a lista ao mesmo tempo
             with lock:
                 resultados.append(resultado)
 
@@ -153,7 +129,6 @@ def scanner_multithread(ips):
 
     threads = []
 
-    # Divide os IPs entre as threads
     for i in range(quantidade_threads):
 
         lista = ips[i::quantidade_threads]
@@ -166,7 +141,6 @@ def scanner_multithread(ips):
         threads.append(thread)
         thread.start()
 
-    # Aguarda todas as threads terminarem
     for thread in threads:
         thread.join()
 
@@ -175,10 +149,6 @@ def scanner_multithread(ips):
     return resultados, fim - inicio
 
 
-# ==========================================================
-# VERSÃO 3 - MULTIPROCESSOS
-# Utiliza multiprocessing.Pool
-# ==========================================================
 
 def scanner_multiprocessos(ips):
 
@@ -188,8 +158,6 @@ def scanner_multiprocessos(ips):
         multiprocessing.cpu_count(),
         8
     )
-
-    # Distribui os hosts entre os processos
     with multiprocessing.Pool(
         processes=quantidade_processos
     ) as pool:
@@ -200,10 +168,6 @@ def scanner_multiprocessos(ips):
 
     return resultados, fim - inicio
 
-
-# ==========================================================
-# EXECUÇÃO PRINCIPAL
-# ==========================================================
 
 if __name__ == "__main__":
 

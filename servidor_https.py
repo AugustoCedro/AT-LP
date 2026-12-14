@@ -11,7 +11,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write("Olá, turma! Conexão HTTPS estabelecida.".encode("utf-8"))
 
 if __name__ == "__main__":
-    HOST, PORTA = "0.0.0.0", 4443 # localhost gera erro
+    HOST, PORTA = "0.0.0.0", 4443 
     https_server = HTTPServer((HOST, PORTA), SimpleHTTPRequestHandler)
     
     context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
